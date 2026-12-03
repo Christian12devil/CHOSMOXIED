@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHOSMOXIED - Plataforma de Retos Sustentables</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-alt: #eaf3ec;
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #43a047;
+      --gold: #f59e0b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1e2d5;
+      --danger: #dc2626;
+      --shadow: 0 4px 14px rgba(27, 94, 32, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.7rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-top: -16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .stat-box h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-box .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .level-bar-wrap {
+      grid-column: 1 / -1;
+    }
+
+    .level-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.4s ease;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 22px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* EcoIA Box */
+    .ia-box {
+      background: var(--surface);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .ia-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .ia-badge {
+      background: var(--surface-alt);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .ia-rule {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8faf9;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      color: #374151;
+      border: 1px dashed var(--border);
+    }
+
+    /* Filters & Add Mission */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    /* Missions Grid */
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .mission-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cat-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .pts-tag {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .mission-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .mission-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .impact-mini {
+      font-size: 0.8rem;
+      background: #f9fbf9;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--primary);
+    }
+
+    /* Minigame */
+    .game-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .game-item {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 20px 0;
+      padding: 18px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      color: var(--primary);
+    }
+
+    .bins {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .bin-btn {
+      padding: 14px 10px;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .bin-org { background: #2e7d32; }
+    .bin-rec { background: #1565c0; }
+    .bin-no  { background: #4b5563; }
+
+    /* Evidences */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .evidence-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .evidence-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+
+    .evidence-body {
+      padding: 12px 14px;
+    }
+
+    /* Scenarios */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .scenario-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .metric-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .metric-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .modal h3 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-top">
+      <div class="brand">
+        <h1>🌱 CHOSMOXIED</h1>
+        <p>Gamificación e IA basada en reglas para hábitos sustentables</p>
+      </div>
+      <button class="btn-reset" onclick="resetProgress()">Reiniciar Progreso</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard Progress -->
+    <section class="progress-card">
+      <div class="stat-box">
+        <h3>Puntos Verdes</h3>
+        <div class="value" id="statPoints">0 pts</div>
+      </div>
+      <div class="stat-box">
+        <h3>Nivel Actual</h3>
+        <div class="value" id="statLevel">1 - Semilla Curiosa</div>
+      </div>
+      <div class="stat-box">
+        <h3>Retos Completados</h3>
+        <div class="value" id="statCount">0</div>
+      </div>
+      <div class="level-bar-wrap">
+        <div class="level-info">
+          <span id="nextLevelLabel">Progreso al siguiente nivel</span>
+          <span id="levelPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('retos', this)">Retos Diarios</button>
+      <button class="tab-btn" onclick="switchTab('juego', this)">Minijuego: Clasificador</button>
+      <button class="tab-btn" onclick="switchTab('evidencias', this)">Evidencias (<span id="evCount">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('escenarios', this)">Impacto por Escenarios</button>
+    </nav>
+
+    <!-- TAB 1: RETOS + ECOIA -->
+    <section id="tab-retos" class="tab-panel active">
+      <div class="ia-box">
+        <div class="ia-header">
+          <strong>🤖 Asistente EcoIA (Motor de Reglas de Decisión)</strong>
+          <span class="ia-badge">Inferencia en Tiempo Real</span>
+        </div>
+        <p id="iaMessage">Completa tu primer reto para analizar tus hábitos ambientales.</p>
+        <div class="ia-rule" id="iaTrace" hidden>REGLA ACTIVA: IF total_retos == 0 THEN sugerir_inicio()</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="filterMissions('Todas', this)">Todas</button>
+          <button class="filter-btn" onclick="filterMissions('Agua', this)">💧 Agua</button>
+          <button class="filter-btn" onclick="filterMissions('Energía', this)">⚡ Energía</button>
+          <button class="filter-btn" onclick="filterMissions('Residuos', this)">♻️ Residuos</button>
+          <button class="filter-btn" onclick="filterMissions('Naturaleza', this)">🌿 Naturaleza</button>
+        </div>
+        <button class="btn-primary" onclick="openNewMissionModal()">+ Nuevo Reto</button>
+      </div>
+
+      <div class="missions-grid" id="missionsGrid"></div>
+    </section>
+
+    <!-- TAB 2: MINIJUEGO -->
+    <section id="tab-juego" class="tab-panel">
+      <div class="game-box">
+        <h2>♻️ Clasificador Express (30s)</h2>
+        <p style="color: var(--muted); margin-top: 6px;">Clasifica correctamente los residuos antes de que acabe el tiempo y gana Puntos Verdes.</p>
+        <div style="margin-top: 14px; font-weight: 700;">
+          Tiempo: <span id="gameTimer">30</span>s | Aciertos: <span id="gameScore">0</span>
+        </div>
+        <div class="game-item" id="gameItem">Presiona "Iniciar Juego"</div>
+        <div id="gameControls">
+          <button class="btn-primary" onclick="startGame()">Iniciar Juego</button>
+        </div>
+        <div class="bins" id="gameBins" style="display: none;">
+          <button class="bin-btn bin-org" onclick="answerGame('Organico')">🍎 Orgánico</button>
+          <button class="bin-btn bin-rec" onclick="answerGame('Reciclable')">🧴 Reciclable</button>
+          <button class="bin-btn bin-no" onclick="answerGame('NoReciclable')">🔋 No Reciclable</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EVIDENCIAS -->
+    <section id="tab-evidencias" class="tab-panel">
+      <div class="evidence-grid" id="evidenceGrid"></div>
+    </section>
+
+    <!-- TAB 4: ESCENARIOS -->
+    <section id="tab-escenarios" class="tab-panel">
+      <div class="scenarios-grid">
+        <div class="scenario-card">
+          <h3>👥 Escenario Sociocultural</h3>
+          <p style="font-size: 0.9rem; color: var(--muted);">Transformación de hábitos cotidianos mediante retroalimentación positiva y constancia.</p>
+          <ul class="metric-list">
+            <li><span>Acciones registradas</span><strong id="scActions">0</strong></li>
+            <li><span>Categoría dominante</span><strong id="scTopCat">Ninguna</strong></li>
+            <li><span>Nivel de compromiso</span><strong id="scLevel">Inicial</strong></li>
+          </ul>
+        </div>
+        <div class="scenario-card">
+          <h3>💰 Escenario Económico</h3>
+          <p style="font-size: 0.9rem; color: var(--muted);">Ahorro estimado en servicios básicos y reducción de compras desechables.</p>
+          <ul class="metric-list">
+            <li><span>Ahorro estimado en agua/luz</span><strong id="ecUtilities">$0.00 MXN</strong></li>
+            <li><span>Ahorro en envases evitados</span><strong id="ecPlastics">$0.00 MXN</strong></li>
+            <li><span>Ahorro total acumulado</span><strong id="ecTotal">$0.00 MXN</strong></li>
+          </ul>
+        </div>
+        <div class="scenario-card">
+          <h3>🌍 Escenario Modificado</h3>
+          <p style="font-size: 0.9rem; color: var(--muted);">Mitigación directa de impacto sobre infraestructura urbana y recursos naturales.</p>
+          <ul class="metric-list">
+            <li><span>Agua potable ahorrada</span><strong id="modWater">0 L</strong></li>
+            <li><span>Energía eléctrica evitada</span><strong id="modEnergy">0 kWh</strong></li>
+            <li><span>Emisiones de CO₂e evitadas</span><strong id="modCo2">0.0 kg</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Completar Reto con Evidencia -->
+  <div class="modal-backdrop" id="completeModal">
+    <div class="modal">
+      <h3 id="modalMissionTitle">Completar Reto</h3>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">Adjunta una fotografía o nota breve como evidencia de tu acción.</p>
+      <div class="form-group">
+        <label>Fotografía de evidencia (opcional)</label>
+        <input type="file" id="evidenceFile" accept="image/*" />
+      </div>
+      <div class="form-group">
+        <label>Comentario o descripción breve</label>
+        <textarea id="evidenceNote" rows="2" placeholder="Ej. Cerré la llave mientras me enjabonaba..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('completeModal')">Cancelar</button>
+        <button class="btn-primary" onclick="confirmMission()">Guardar y Sumar Puntos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nuevo Reto -->
+  <div class="modal-backdrop" id="newMissionModal">
+    <div class="modal">
+      <h3>Crear Reto Personalizado</h3>
+      <div class="form-group">
+        <label>Título del reto</label>
+        <input type="text" id="newTitle" placeholder="Ej. Usar termo todo el día" />
+      </div>
+      <div class="form-group">
+        <label>Categoría</label>
+        <select id="newCat">
+          <option value="Agua">Agua</option>
+          <option value="Energía">Energía</option>
+          <option value="Residuos">Residuos</option>
+          <option value="Naturaleza">Naturaleza</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Descripción</label>
+        <input type="text" id="newDesc" placeholder="Evitar botellas de plástico desechables" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('newMissionModal')">Cancelar</button>
+        <button class="btn-primary" onclick="addCustomMission()">Agregar Reto</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_MISSIONS = [
+  // =========================
+  // AGUA
+  // =========================
+  {
+    id: 1,
+    title: "Ducha de 5 minutos",
+    cat: "Agua",
+    points: 30,
+    desc: "Reduce el tiempo en la regadera y cierra la llave al enjabonarte.",
+    water: 45, energy: 0.2, co2: 0.15, money: 4
+  },
+  {
+    id: 6,
+    title: "Reutilizar agua de lluvia o ducha",
+    cat: "Agua",
+    points: 40,
+    desc: "Recolecta el agua fría inicial de la regadera para el inodoro o limpieza.",
+    water: 20, energy: 0, co2: 0.08, money: 3
+  },
+  {
+    id: 7,
+    title: "Cerrar la llave al cepillarse",
+    cat: "Agua",
+    points: 20,
+    desc: "Cierra la llave mientras te cepillas los dientes y utiliza un vaso para enjuagarte.",
+    water: 12, energy: 0, co2: 0.01, money: 1
+  },
+  {
+    id: 8,
+    title: "Detectar fugas de agua",
+    cat: "Agua",
+    points: 35,
+    desc: "Revisa llaves, tuberías e inodoros para detectar fugas y repararlas.",
+    water: 30, energy: 0, co2: 0.02, money: 3
+  },
+  {
+    id: 9,
+    title: "Lavar el automóvil con cubeta",
+    cat: "Agua",
+    points: 35,
+    desc: "Utiliza una cubeta y una esponja en lugar de dejar correr la manguera.",
+    water: 80, energy: 0, co2: 0.03, money: 8
+  },
+  {
+    id: 10,
+    title: "Reutilizar agua de lavar verduras",
+    cat: "Agua",
+    points: 25,
+    desc: "Guarda el agua utilizada para lavar frutas y verduras y úsala para regar plantas.",
+    water: 5, energy: 0, co2: 0.01, money: 1
+  },
+
+  // =========================
+  // ENERGÍA
+  // =========================
+  {
+    id: 2,
+    title: "Desconectar vampiros eléctricos",
+    cat: "Energía",
+    points: 25,
+    desc: "Desconecta cargadores, pantallas y aparatos que no estés usando.",
+    water: 0, energy: 0.8, co2: 0.35, money: 5
+  },
+  {
+    id: 11,
+    title: "Apagar las luces",
+    cat: "Energía",
+    points: 20,
+    desc: "Apaga las luces de las habitaciones cuando salgas de ellas.",
+    water: 0, energy: 0.3, co2: 0.13, money: 2
+  },
+  {
+    id: 12,
+    title: "Aprovechar la luz natural",
+    cat: "Energía",
+    points: 25,
+    desc: "Abre cortinas y persianas durante el día para reducir el uso de focos.",
+    water: 0, energy: 0.5, co2: 0.22, money: 3
+  },
+  {
+    id: 13,
+    title: "Usar ventilación natural",
+    cat: "Energía",
+    points: 30,
+    desc: "Abre ventanas para refrescar tu hogar antes de encender el ventilador o aire acondicionado.",
+    water: 0, energy: 0.6, co2: 0.26, money: 4
+  },
+  {
+    id: 14,
+    title: "Lavar ropa con agua fría",
+    cat: "Energía",
+    points: 30,
+    desc: "Utiliza ciclos de lavado con agua fría para reducir el consumo energético.",
+    water: 0, energy: 0.7, co2: 0.30, money: 4
+  },
+  {
+    id: 15,
+    title: "Desconectar la televisión",
+    cat: "Energía",
+    points: 20,
+    desc: "Desconecta la televisión cuando no la utilices durante periodos prolongados.",
+    water: 0, energy: 0.2, co2: 0.09, money: 1
+  },
+
+  // =========================
+  // RESIDUOS
+  // =========================
+  {
+    id: 3,
+    title: "Separación de residuos",
+    cat: "Residuos",
+    points: 30,
+    desc: "Divide tu basura del día en orgánica, reciclable y no reciclable.",
+    water: 0, energy: 0, co2: 0.4, money: 6
+  },
+  {
+    id: 4,
+    title: "Cero plásticos de un solo uso",
+    cat: "Residuos",
+    points: 35,
+    desc: "Usa termo, taza o bolsa reutilizable en lugar de desechables.",
+    water: 5, energy: 0.1, co2: 0.3, money: 15
+  },
+  {
+    id: 16,
+    title: "Reciclar botellas de plástico",
+    cat: "Residuos",
+    points: 25,
+    desc: "Lava, aplasta y deposita botellas PET en un centro de reciclaje.",
+    water: 0, energy: 0, co2: 0.15, money: 2
+  },
+  {
+    id: 17,
+    title: "Crear una composta casera",
+    cat: "Residuos",
+    points: 40,
+    desc: "Separa restos de frutas, verduras y hojas para elaborar composta.",
+    water: 0, energy: 0, co2: 0.5, money: 5
+  },
+  {
+    id: 18,
+    title: "Reutilizar envases",
+    cat: "Residuos",
+    points: 25,
+    desc: "Dale un segundo uso a frascos, recipientes y envases antes de desecharlos.",
+    water: 0, energy: 0.05, co2: 0.2, money: 5
+  },
+  {
+    id: 19,
+    title: "Evitar desperdiciar alimentos",
+    cat: "Residuos",
+    points: 35,
+    desc: "Organiza tus alimentos y aprovecha las sobras para evitar que terminen en la basura.",
+    water: 10, energy: 0.1, co2: 0.6, money: 12
+  },
+
+  // =========================
+  // NATURALEZA
+  // =========================
+  {
+    id: 5,
+    title: "Regar plantas por la noche",
+    cat: "Naturaleza",
+    points: 20,
+    desc: "Riega tus plantas fuera de horas de sol para evitar evaporación.",
+    water: 15, energy: 0, co2: 0.1, money: 2
+  },
+  {
+    id: 20,
+    title: "Plantar un árbol",
+    cat: "Naturaleza",
+    points: 50,
+    desc: "Planta un árbol nativo de tu región y dale los cuidados necesarios para que crezca.",
+    water: 0, energy: 0, co2: 0.1, money: 0
+  },
+  {
+    id: 21,
+    title: "Cuidar las plantas de casa",
+    cat: "Naturaleza",
+    points: 25,
+    desc: "Dedica tiempo a retirar hojas secas, revisar la tierra y cuidar tus plantas.",
+    water: 0, energy: 0, co2: 0.02, money: 0
+  },
+  {
+    id: 22,
+    title: "Limpiar un área verde",
+    cat: "Naturaleza",
+    points: 40,
+    desc: "Recoge residuos de un parque, jardín o espacio natural y deposítalos correctamente.",
+    water: 0, energy: 0, co2: 0.3, money: 0
+  },
+  {
+    id: 23,
+    title: "Proteger a los polinizadores",
+    cat: "Naturaleza",
+    points: 35,
+    desc: "Coloca plantas nativas con flores que ayuden a alimentar abejas y mariposas.",
+    water: 0, energy: 0, co2: 0.05, money: 0
+  },
+  {
+    id: 24,
+    title: "Evitar dañar áreas verdes",
+    cat: "Naturaleza",
+    points: 20,
+    desc: "Respeta jardines, árboles y espacios naturales evitando pisarlos o dañar su vegetación.",
+    water: 0, energy: 0, co2: 0.02, money: 0
+  }
+];
+
+    const LEVELS = [
+      { min: 0, name: "1 - Semilla Curiosa" },
+      { min: 100, name: "2 - Brote Consciente" },
+      { min: 250, name: "3 - Guardián Verde" },
+      { min: 450, name: "4 - Agente Sustentable" },
+      { min: 700, name: "5 - Leyenda Ecológica" }
+    ];
+
+    const GAME_ITEMS = [
+      { name: "Cáscara de plátano", type: "Organico" },
+      { name: "Botella de PET limpia", type: "Reciclable" },
+      { name: "Pila alcalina usada", type: "NoReciclable" },
+      { name: "Cáscara de plátano", type: "Organico" },
+      { name: "Restos de manzana", type: "Organico" },
+      { name: "Cáscara de naranja", type: "Organico" },
+      { name: "Restos de verduras", type: "Organico" },
+      { name: "Hojas secas", type: "Organico" },
+      { name: "Cáscara de huevo", type: "Organico" },
+      { name: "Posos de café", type: "Organico" },
+      { name: "Bolsita de té usada", type: "Organico" },
+      { name: "Pan duro", type: "Organico" },
+      { name: "Restos de comida", type: "Organico" },
+      { name: "Botella de PET limpia", type: "Reciclable" },
+      { name: "Lata de aluminio", type: "Reciclable" },
+      { name: "Cartón limpio", type: "Reciclable" },
+      { name: "Papel de oficina", type: "Reciclable" },
+      { name: "Periódico usado", type: "Reciclable" },
+      { name: "Frasco de vidrio", type: "Reciclable" },
+      { name: "Envase de HDPE", type: "Reciclable" },
+      { name: "Tetra Pak limpio", type: "Reciclable" },
+      { name: "Caja de cereal", type: "Reciclable" },
+      { name: "Lata de acero", type: "Reciclable" },
+      { name: "Pila alcalina usada", type: "NoReciclable" },
+      { name: "Pañal desechable", type: "NoReciclable" },
+      { name: "Papel higiénico usado", type: "NoReciclable" },
+      { name: "Servilleta sucia de grasa", type: "NoReciclable" },
+      { name: "Envoltura de papas fritas", type: "NoReciclable" },
+      { name: "Chicle usado", type: "NoReciclable" },
+      { name: "Cigarro apagado", type: "NoReciclable" },
+      { name: "Esponja de limpieza usada", type: "NoReciclable" },
+      { name: "Cubiertos de plástico desechables", type: "NoReciclable" },
+      { name: "Bolsa metalizada de snacks", type: "NoReciclable" },
+    ];
+
+    let state = JSON.parse(localStorage.getItem("ecoquest_state")) || {
+      points: 0,
+      missions: DEFAULT_MISSIONS,
+      evidences: [],
+      counts: { Agua: 0, Energía: 0, Residuos: 0, Naturaleza: 0 },
+      impact: { water: 0, energy: 0, co2: 0, money: 0 }
+    };
+
+    let currentFilter = "Todas";
+    let selectedMissionId = null;
+
+    function saveState() {
+      localStorage.setItem("ecoquest_state", JSON.stringify(state));
+    }
+
+    function updateUI() {
+      document.getElementById("statPoints").textContent = `${state.points} pts`;
+      document.getElementById("statCount").textContent = state.evidences.length;
+      document.getElementById("evCount").textContent = state.evidences.length;
+
+      // Level calculation
+      let currentLvl = LEVELS[0];
+      let nextLvl = LEVELS[1];
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (state.points >= LEVELS[i].min) {
+          currentLvl = LEVELS[i];
+          nextLvl = LEVELS[i + 1] || null;
+        }
+      }
+      document.getElementById("statLevel").textContent = currentLvl.name;
+
+      if (nextLvl) {
+        const pct = Math.min(100, Math.round(((state.points - currentLvl.min) / (nextLvl.min - currentLvl.min)) * 100));
+        document.getElementById("levelPct").textContent = `${pct}%`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("nextLevelLabel").textContent = `Siguiente nivel: ${nextLvl.name} (${nextLvl.min} pts)`;
+      } else {
+        document.getElementById("levelPct").textContent = "100%";
+        document.getElementById("progressFill").style.width = "100%";
+        document.getElementById("nextLevelLabel").textContent = "¡Nivel máximo alcanzado!";
+      }
+
+      runEcoIA();
+      renderMissions();
+      renderEvidences();
+      renderScenarios();
+    }
+
+    function runEcoIA() {
+      const c = state.counts;
+      const total = state.evidences.length;
+      const msgEl = document.getElementById("iaMessage");
+      const traceEl = document.getElementById("iaTrace");
+
+      if (total === 0) {
+        msgEl.textContent = "Aún no registras acciones. Te sugiero comenzar con 'Ducha de 5 minutos' o 'Separación de residuos' para calibrar tu perfil.";
+        traceEl.textContent = "REGLA: IF total_acciones == 0 THEN recomendar_retos_iniciales()";
+        return;
+      }
+
+      const entries = Object.entries(c);
+      entries.sort((a, b) => a[1] - b[1]);
+      const lowestCat = entries[0][0];
+      const highestCat = entries[entries.length - 1][0];
+
+      if (entries[0][1] === 0) {
+        msgEl.textContent = `Has tenido buen avance en ${highestCat}, pero aún no realizas acciones en ${lowestCat}. Equilibrar tus hábitos mejorará tu impacto global.`;
+        traceEl.textContent = `REGLA: IF cat_min == 0 (${lowestCat}) AND cat_max > 0 (${highestCat}) THEN sugerir_categoria('${lowestCat}')`;
+      } else if (total >= 5) {
+        msgEl.textContent = `¡Excelente constancia! Llevas ${total} retos completados. Tu área más fuerte es ${highestCat}. Intenta mantener tu racha diaria.`;
+        traceEl.textContent = `REGLA: IF total_acciones >= 5 THEN reforzar_habito('${highestCat}')`;
+      } else {
+        msgEl.textContent = `Buen progreso. Tu área con menor actividad es ${lowestCat} (${entries[0][1]} acciones). Prueba sumar un reto de esa categoría hoy.`;
+        traceEl.textContent = `REGLA: IF total_acciones < 5 THEN optimizar_area_debil('${lowestCat}')`;
+      }
+    }
+
+    function renderMissions() {
+      const grid = document.getElementById("missionsGrid");
+      grid.innerHTML = "";
+      const list = currentFilter === "Todas"
+        ? state.missions
+        : state.missions.filter(m => m.cat === currentFilter);
+
+      list.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "mission-card";
+        card.innerHTML = `
+          <div>
+            <div class="mission-top">
+              <span class="cat-tag">${m.cat}</span>
+              <span class="pts-tag">+${m.points} pts</span>
+            </div>
+            <h4 style="margin-top:10px;">${m.title}</h4>
+            <p>${m.desc}</p>
+          </div>
+          <div>
+            <div class="impact-mini">Ahorro est.: ${m.water} L agua | ${m.energy} kWh | ${m.co2} kg CO₂e</div>
+            <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="openCompleteModal(${m.id})">Completar Reto</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterMissions(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMissions();
+    }
+
+    function openCompleteModal(id) {
+      selectedMissionId = id;
+      const m = state.missions.find(x => x.id === id);
+      document.getElementById("modalMissionTitle").textContent = `Completar: ${m.title}`;
+      document.getElementById("evidenceFile").value = "";
+      document.getElementById("evidenceNote").value = "";
+      document.getElementById("completeModal").classList.add("open");
+    }
+
+    function openNewMissionModal() {
+      document.getElementById("newMissionModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 480;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.7));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function confirmMission() {
+      const m = state.missions.find(x => x.id === selectedMissionId);
+      const fileInput = document.getElementById("evidenceFile");
+      const note = document.getElementById("evidenceNote").value.trim() || "Reto completado sin notas adicionales.";
+
+      const finalize = (imgData) => {
+        state.points += m.points;
+        state.counts[m.cat] = (state.counts[m.cat] || 0) + 1;
+        state.impact.water += m.water;
+        state.impact.energy += m.energy;
+        state.impact.co2 += m.co2;
+        state.impact.money += m.money;
+
+        state.evidences.unshift({
+          title: m.title,
+          cat: m.cat,
+          points: m.points,
+          note: note,
+          date: new Date().toLocaleDateString("es-MX"),
+          img: imgData
+        });
+
+        saveState();
+        closeModal("completeModal");
+        updateUI();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImage(fileInput.files[0], finalize);
+      } else {
+        finalize(null);
+      }
+    }
+
+    function addCustomMission() {
+      const title = document.getElementById("newTitle").value.trim();
+      const cat = document.getElementById("newCat").value;
+      const desc = document.getElementById("newDesc").value.trim();
+      if (!title || !desc) return alert("Completa el título y la descripción.");
+
+      state.missions.push({
+        id: Date.now(),
+        title,
+        cat,
+        points: 25,
+        desc,
+        water: cat === "Agua" ? 20 : 0,
+        energy: cat === "Energía" ? 0.5 : 0,
+        co2: 0.2,
+        money: 5
+      });
+
+      saveState();
+      closeModal("newMissionModal");
+      renderMissions();
+    }
+
+    function renderEvidences() {
+      const grid = document.getElementById("evidenceGrid");
+      if (state.evidences.length === 0) {
+        grid.innerHTML = "<p style='color:var(--muted);'>Aún no has subido evidencias. Completa un reto para verlo aquí.</p>";
+        return;
+      }
+      grid.innerHTML = "";
+      state.evidences.forEach(ev => {
+        const card = document.createElement("div");
+        card.className = "evidence-card";
+        const imgTag = ev.img
+          ? `<img src="${ev.img}" alt="Evidencia" />`
+          : `<div style="height:170px;display:flex;align-items:center;justify-content:center;background:var(--surface-alt);color:var(--primary);font-weight:700;">✅ Registro Verificado</div>`;
+        card.innerHTML = `
+          ${imgTag}
+          <div class="evidence-body">
+            <span class="cat-tag">${ev.cat} • +${ev.points} pts</span>
+            <h4 style="margin-top:8px;">${ev.title}</h4>
+            <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;">${ev.note}</p>
+            <small style="color:var(--muted);display:block;margin-top:6px;">Fecha: ${ev.date}</small>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderScenarios() {
+      const total = state.evidences.length;
+      document.getElementById("scActions").textContent = total;
+      const sorted = Object.entries(state.counts).sort((a, b) => b[1] - a[1]);
+      document.getElementById("scTopCat").textContent = sorted[0][1] > 0 ? sorted[0][0] : "Ninguna";
+      document.getElementById("scLevel").textContent = total >= 8 ? "Alto" : total >= 3 ? "En desarrollo" : "Inicial";
+
+      const utilSavings = (state.impact.water * 0.05) + (state.impact.energy * 2.5);
+      const plasticSavings = state.impact.money;
+      document.getElementById("ecUtilities").textContent = `$${utilSavings.toFixed(2)} MXN`;
+      document.getElementById("ecPlastics").textContent = `$${plasticSavings.toFixed(2)} MXN`;
+      document.getElementById("ecTotal").textContent = `$${(utilSavings + plasticSavings).toFixed(2)} MXN`;
+
+      document.getElementById("modWater").textContent = `${state.impact.water} L`;
+      document.getElementById("modEnergy").textContent = `${state.impact.energy.toFixed(1)} kWh`;
+      document.getElementById("modCo2").textContent = `${state.impact.co2.toFixed(2)} kg`;
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${tabId}`).classList.add("active");
+    }
+
+    function resetProgress() {
+      if (confirm("¿Seguro que deseas reiniciar todos los puntos y evidencias?")) {
+        localStorage.removeItem("ecoquest_state");
+        location.reload();
+      }
+    }
+
+    // Minigame Logic
+    let gameInterval = null;
+    let timeLeft = 30;
+    let gameScore = 0;
+    let currentGameItem = null;
+
+    function startGame() {
+      timeLeft = 30;
+      gameScore = 0;
+      document.getElementById("gameTimer").textContent = timeLeft;
+      document.getElementById("gameScore").textContent = gameScore;
+      document.getElementById("gameControls").style.display = "none";
+      document.getElementById("gameBins").style.display = "grid";
+      nextGameItem();
+
+      clearInterval(gameInterval);
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("gameTimer").textContent = timeLeft;
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function nextGameItem() {
+      currentGameItem = GAME_ITEMS[Math.floor(Math.random() * GAME_ITEMS.length)];
+      document.getElementById("gameItem").textContent = currentGameItem.name;
+    }
+
+    function answerGame(choice) {
+      if (!currentGameItem) return;
+      if (choice === currentGameItem.type) {
+        gameScore++;
+        document.getElementById("gameScore").textContent = gameScore;
+      }
+      nextGameItem();
+    }
+
+    function endGame() {
+      clearInterval(gameInterval);
+      document.getElementById("gameBins").style.display = "none";
+      document.getElementById("gameControls").style.display = "block";
+      const earned = gameScore * 5;
+      document.getElementById("gameItem").textContent = `¡Tiempo terminado! Lograste ${gameScore} aciertos (+${earned} pts)`;
+      if (earned > 0) {
+        state.points += earned;
+        saveState();
+        updateUI();
+      }
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
